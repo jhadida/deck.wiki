@@ -5,6 +5,9 @@ Deck is a "general-purpose" Matlab package. By general-purpose, I mean that it c
 Check out the index below, I tried to group the different functions in an intuitive way, but suggestions for improvement are always welcome of course.
 
 
+definition
+: example
+
 ---
 
 ## [Structures](struct)
