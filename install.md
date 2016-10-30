@@ -4,13 +4,13 @@
 
 ## Downloading sources using git
 
-Log-in with your FMRIB credentials (if you are in the analysis group, you have an account by default).
+Log-in with your FMRIB credentials to [GitLab](https://git.fmrib.ox.ac.uk) (if you are in the analysis group, you have an account by default).
 
 Make sure you [add your SSH](https://git.fmrib.ox.ac.uk/help/ssh/README) key to your account settings (Top-right icon > Profile Settings > SSH Keys).
-This is so GitLab recognizes your computer when you try to download the code, or indeed for any other remote action from the terminal.
+This is so GitLab recognizes your computer when you try to download the code, or indeed for any other remote action from your computer. Note that you should have one key per machine (and _not_ per account); so if you want to use Deck on the Jalapeno cluster, you will need to add a the key from your jalapeno acount as well.
 
-Then from a terminal, go to the folder where you would like to download the sources, e.g. `~/Documents/MATLAB`.
-You **do not** need to create a folder specifically to download the sources right now, this folder will be created automatically with the following command:
+Once your account is set up, open a terminal and go to the folder where you would like to download the sources, e.g. `~/Documents/MATLAB`.
+You **do not** need to create a folder specifically to download the sources right now, this folder will be created automatically:
 ```
 git clone git@git.fmrib.ox.ac.uk:jhadida/deck.git <"folder_name"|default:"deck">
 ```
@@ -20,15 +20,17 @@ The downside is that you won't be able to easily update to the latest versions, 
 
 ## Using Deck in Matlab
 
-Deck is a Matlab [package](https://uk.mathworks.com/help/matlab/matlab_oop/scoping-classes-with-packages.html), which is the equivalent of a namespace or module in other languages. Packages are great to "hide" the functions behind a common prefix, and to organise them into submodules when they are a lot of them. This is useful mainly to avoid overriding functions from Matlab's toolboxes, or even built-ins, and to avoid [name collisions](https://en.wikipedia.org/wiki/Name_collision) with other packages.
+Deck is a Matlab [package](https://uk.mathworks.com/help/matlab/matlab_oop/scoping-classes-with-packages.html), which is the equivalent of a namespace or module in other languages. Packages are great to "hide" the functions behind a common prefix, and to organise them into submodules when there are a lot of them. This is useful mainly to avoid [name collisions](https://en.wikipedia.org/wiki/Name_collision) with Matlab's toolboxes or built-ins, and with other packages.
 
-The syntax is slightly unusual, but the usage is very simple:
+In order to use Deck in Matlab:
 
-1. Add the folder which _contains_ the directory `+dk` to the Matlab path. If you downloaded the sources to folder `/path/to/deck` this can be done by typing `addpath('/path/to/deck');` from the Matlab console. Note that you **should not** use `genpath` in that command.
-2. Once the source folder is on your Matlab path, type `dk_startup`. You should see a message printed to the console saying:
+1. Add the folder which _contains_ the directory `+dk` to the Matlab path. If you downloaded the sources to folder `/path/to/deck` this can be done by typing `addpath('/path/to/deck');` from the Matlab console. Note that you **should not** use `genpath` in this command.
+2. Once the source folder is on your Matlab path, simply type `dk_startup`. You should see a message saying:
 ```
 [Deck] Starting up from folder "/path/to/deck".
 ```
+
+If you will be using Deck on a regular basis, you might want to include these two commands in your [`startup.m`](https://uk.mathworks.com/help/matlab/ref/startup.html) file.
 
 You should now be able to call all of Deck's functions with a _dot-syntax_. As a simple test, try:
 ```
@@ -54,7 +56,7 @@ git checkout latest
 
 # Bug reporting
 
-Please [open an issue](https://git.fmrib.ox.ac.uk/jhadida/deck/issues) on the GitLab page for any bug that you notice.
+Please [open an issue](https://git.fmrib.ox.ac.uk/jhadida/deck/issues) on the GitLab page for any bug that you may find.
 
 # Contributions
 
