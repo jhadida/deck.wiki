@@ -1,74 +1,25 @@
 # Documentation for Deck
 
-Deck is a "general-purpose" Matlab package. By general-purpose, I mean that it contains some functions you could have expected Matlab to have, and some others which extend Matlab's features, eg for interactive graphics, structure manipulations or managing computations on a cluster. So there is nothing too heavy but there's a lot of it. 
+Deck is a "general-purpose" Matlab package.
+By general-purpose, I mean that it contains some functions you could have expected Matlab to have, and some others which extend Matlab's features, eg for interactive graphics, structure manipulations or managing computations on a cluster. So there is nothing too heavy but there's a lot of it.
 
-Check out the index below, I tried to group the different functions in an intuitive way, but suggestions for improvement are always welcome of course.
+Check out the index below, I tried to group the different functions in an intuitive way, but suggestions for improvement are always welcome of course:
 
----
-
-## [Structures](struct)
-
----
-
-## [Strings](string)
-
-
----
-
-## [Objects](object)
-
-
-
----
-
-## [Mex utils](mex)
-
-
+ - [Structures](struct)
+ - [Strings](string)
+ - [Objects](object)
+ - [Mex utils](mex)
+ - [GUI related](gui)
+ - [Maths](maths)
+ - [Matrices](matrix)
+ - [Time and date](time)
+ - [Filesystem](filesystem)
+ - [Environment](environment)
+ - [MapReduce](mapred)
+ - [Other](other)
 
 ---
 
-## [GUI related](gui)
-
-
-
----
-
-## [Maths](maths)
-
-
----
-
-## [Matrices](matrix)
-
-
-
----
-
-## [Time and date](time)
-
-
-
----
-
-## [Filesystem](filesystem)
-
-
-
----
-
-## [Environment](environment)
-
-
-
----
-
-## [MapReduce](mapred)
-
-
-
----
-
-## [Other](other)
 
 Utilities:
 
