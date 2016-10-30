@@ -30,7 +30,7 @@ In order to use Deck in Matlab:
 [Deck] Starting up from folder "/path/to/deck".
 ```
 
-If you will be using Deck on a regular basis, you might want to include these two commands in your [`startup.m`](https://uk.mathworks.com/help/matlab/ref/startup.html) file.
+> Tip: If you will be using Deck on a regular basis, you might want to include these two commands in your [`startup.m`](https://uk.mathworks.com/help/matlab/ref/startup.html) file.
 
 You should now be able to call all of Deck's functions with a _dot-syntax_. As a simple test, try:
 ```
