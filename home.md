@@ -5,6 +5,7 @@ By general-purpose, I mean that it contains some functions you could have expect
 
 Check out the index below, I tried to group the different functions in an intuitive way, but suggestions for improvement are always welcome of course:
 
+ - [Installation](install)
  - [Structures](struct)
  - [Strings](string)
  - [Objects](object)
