@@ -1,6 +1,7 @@
 
 # Installation
 
+Here you will find instructions to download and use Deck.
 
 ## Downloading sources using git
 
@@ -54,11 +55,9 @@ git fetch --all
 git checkout latest
 ```
 
-# Bug reporting
+# Bugs & Contributions
 
 Please [open an issue](https://git.fmrib.ox.ac.uk/jhadida/deck/issues) on the GitLab page for any bug that you may find.
-
-# Contributions
 
 Contributions are welcome from anyone, but you need to be added as a member to the project in order to push your contribution to the repository.
 Send me a message if you would like to contribute.

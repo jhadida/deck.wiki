@@ -1,11 +1,11 @@
 # Documentation for Deck
 
 Deck is a "general-purpose" Matlab package.
-By general-purpose, I mean that it contains some functions you could have expected Matlab to have, and some others which extend Matlab's features, eg for interactive graphics, structure manipulations or managing computations on a cluster. So there is nothing too heavy but there's a lot of it.
+By general-purpose, I mean that it contains some functions you could have expected Matlab to have, and some others which extend Matlab's features, eg for interactive graphics, structure manipulations or managing computations on a cluster. So in short there is nothing too heavy but there's a lot of it.
 
-Check out the index below, I tried to group the different functions in an intuitive way, but suggestions for improvement are always welcome of course:
+If you are after the installation instructions, please follow [this link](install).
+The list below enumerates all of the submodules available along with a short description of what they contain, you can click on each of them to see the corresponding documentation:
 
- - [Installation](install)
  - [Structures](struct)
  - [Strings](string)
  - [Objects](object)
@@ -16,29 +16,17 @@ Check out the index below, I tried to group the different functions in an intuit
  - [Time and date](time)
  - [Filesystem](filesystem)
  - [Environment](environment)
- - [MapReduce](mapred)
- - [Other](other)
+ - [Other](util)
 
----
+In addition, there are also a few themes that deserved to be listed independently:
 
+- [Json Parsing](json): an almost standalone submodule to read/write [JSON](https://en.wikipedia.org/wiki/JSON)-formatted files.
+- [Submitting Parallel Jobs](mapred): work with Python to easily define, submit and monitor parallel jobs to the Jalapeno cluster.
+- [Functions with Named Arguments](kwargs): easily write functions with named arguments for clarity and to avoid positional mistakes.
 
-Utilities:
+# Bugs & Contributions
 
-- `dk.util.deal_vector` {TODO: handle all input cases (cell, vector, varargin)}
-- `dk.util.bool2string` Get a string representation of boolean values
-- `dk.util.var_size|byte_size` Find out the size of a variable or print a byte-size
-- `dk.util.swap`
+Please [open an issue](https://git.fmrib.ox.ac.uk/jhadida/deck/issues) on the GitLab page for any bug that you may find.
 
-- `dk.util.func_*` TODO
-- `dk.util.array2cpp` Print an array in a way that can be copied to a C/C++ file
-- `dk.util.array2string` Used by `dk.to_string`  
-- `dk.util.imresample` Magnify an image without interpolation {TODO: rename immagnify?}
-- `dk.util.gridfit` Find the height-length of a grid for a given number of elements
-
-Miscellaneous:
-
-- `dk.json.*` Read/write JSON files
-- `dk.util.hlp_serialise|hlp_unserialise` Serialise/unserialise large native types
-- `dk.util.email` Send an e-mail
-- `dk.util.init_parpool`
-- `dk.util.dependencies` List the dependencies of a `.m` file
+Contributions are welcome from anyone, but you need to be added as a member to the project in order to push your contribution to the repository.
+Send me a message if you would like to contribute.
