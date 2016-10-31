@@ -15,7 +15,36 @@ The methods of this submodule allow you to define, modify and transform these st
 
 ### <a name="manip"/> `dk.struct.set|get|rem`
 
-Text goes here
+Signatures:
+```
+    s = dk.struct.set( s, field, value, overwrite=false )
+    v = dk.struct.get( s, field, default )
+    s = dk.struct.rem( s, varargin )
+```
+
+These methods apply to both scalar strutures and struct-arrays.
+
+Example:
+```matlab
+% 2x3 struct-array with fields 'a', 'b' and 'c'
+s = dk.struct.repeat( {'a','b'}, [2 3] )
+
+% field 'b' already exists, so this won't do anything
+t = dk.struct.set( s, 'b', 10:10:60 ); {t.b}
+
+% we need to authorise overwrite
+t = dk.struct.set( s, 'b', 10:10:60, true ); {t.b}
+
+% field 'c' is undefined
+v = dk.struct.get( t, 'c', [0,1] ) % 2x3 cell repeating default value [0,1]
+v = dk.struct.get( t, 'c' ) % throws an error
+
+% field 'b' exists
+v = dk.struct.get( t, 'b' ) % 2x3 cell with field values
+
+% remove field 'a', but don't throw an error because 'c' is undefined
+u = dk.struct.rem( t, 'c', 'a' )
+```
 
 
 
