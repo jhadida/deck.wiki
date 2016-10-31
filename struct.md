@@ -105,7 +105,7 @@ dk.struct.to_vars(s); {foo,bar}
 
 % If an output is required, a string is returned with the commands to define each variable, but it is not evaluated.
 % The additional function handle allows to edit variable names.
-cmd = dk.struct.to_vars( s, @(x) ['tmp_' x] )
+cmd = dk.struct.to_vars( s, @(x) ['tmp_' x] ) % 'tmp_foo=s.foo; tmp_bar=s.bar;'
 ```
 
 ---
