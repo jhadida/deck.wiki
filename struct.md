@@ -53,21 +53,20 @@ Note that the field `foo.bar` contains a subfield; this means that each element 
 Note also that for both fields `foo.bar` and `baz`, the following argument is either a cell-array or an array, but they _must_ contain the same number of elements, which corresponds to the length of the output struct-column.
 
 
-The method `dk.struct.grid` is slightly more complicated. It only allows struct-matrices to be defined (row and column names/values only), but this time the ouput structure corresponds to an "outer-product" of a struct-column (with the specified row values) and a struct-row (with the column values). For example:
+The method `dk.struct.grid` is slightly more complicated. It only allows struct-matrices to be defined (row and column values only), but this time the ouput structure corresponds to an "outer-product" of a struct-column (with the specified row values) and a struct-row (with the column values). For example:
 ```matlab
-% allocate and initialise a 3x4 struct-array
 dk.struct.grid( 'row.foo', {'a','b','c'}, 'col', 10:10:40 )
 ```
+allocates a 3x4 struct-matrix with fields `row` and `col`. Here again you can specify subfields, so the field `row` in each structure is itself a structure with a single field `foo`.
 
-Note that each element in the output 3x4 struct-matrix is a structure with fields `row` and `col`. Here again, you can specify subfields in either name, so the field `row` in each structure is itself a structure with field `foo`.
-
-The values are assigned differently here; for example in the second column (of size 3x1), the field `col` of each structure will contain the value 20, while the subfield `row.foo` will be assigned values `{'a','b','c'}` in order. Similarly in the third row, all subfields `row.foo` will now contain the same value `c`, while the field `col` will be assigned values `[10,20,30,40]` in order.
+The values in this matrix correspond to an outer-product operation; in the second column (size 3x1), the field `col` of each structure contains the value 20, while the subfield `row.foo` is assigned values `{'a','b','c'}` in order. Similarly in the third row (size 1x4), all subfields `row.foo` contain the same value `'c'`, while the field `col` is assigned values `[10,20,30,40]` in order.
 
 ---
 
 ### <a name="manip"/> `dk.struct.set|get|rem`
 
 These methods apply to both scalar strutures and struct-arrays.
+The examples below demonstrate typical usage.
 
 Signatures:
 ```
@@ -132,8 +131,19 @@ v = dk.struct.values(s)
 
 ### <a name="merge"/> `dk.struct.merge`
 
-Text goes here
+This method can be used to merge several structures or struct-array together, recursively in option. The merging is done from **right-to-left**, meaning that the last input structures overwrite the ones before them if they define the same fields.
 
+Signature:
+```
+    s = dk.struct.merge( s1, s2, ..., sN, recursive=false )
+```
+
+Example:
+```matlab
+a.foo = struct('a',42); b.bar = 'hello'; c.foo = struct('c',5);
+nonrecursive = dk.struct.merge( a, b, c ); nonrecursive.foo % struct('c',5)
+recursive = dk.struct.merge( a, b, c, true ); recursive.foo % struct('a',42,'c',5)
+```
 
 ---
 
