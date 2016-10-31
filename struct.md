@@ -33,7 +33,7 @@ dk.struct.repeat( {'field1','field2'}, [2,3] ) % multiple fields without repeat
 
 ### <a name="grid"/> `dk.struct.grid|array`
 
-Text goes here
+Define a struct-matrix
 
 ---
 
@@ -88,9 +88,8 @@ Signatures:
 Example:
 ```matlab
 % create 2x3 struct-array
-s = dk.struct.repeat( {'a','b'}, [2,3] );
-s = dk.struct.set( s, 'a', 1:6, true );
-s = dk.struct.set( s, 'b', 10:10:60, true );
+s = dk.struct.array( 'a', 1:6, 'b', 10:10:60 );
+s = reshape( s, [2,3] );
 
 % fields is just an alias for fieldnames
 f = dk.struct.fields(s)
