@@ -3,9 +3,9 @@
 Matlab [structures](http://uk.mathworks.com/help/matlab/structures.html) are data containers with named fields.
 The methods of this submodule allow you to define, modify and transform these structures.
 
-- [`dk.struct.repeat`](#repeat) An equivalent of [`repmat`](https://uk.mathworks.com/help/matlab/ref/repmat.html) for structures
+- [`dk.struct.repeat`](#repeat) An adaptation of [`repmat`](https://uk.mathworks.com/help/matlab/ref/repmat.html) for structures
 - [`dk.struct.set|get|rem`](#manip) Manipulate the fields of a structure
-- [`dk.struct.to_cell`](#to_cell) What you would expect [`struct2cell`](https://uk.mathworks.com/help/matlab/ref/struct2cell.html) to do
+- [`dk.struct.to_cell`](#to_cell) What I would expect [`struct2cell`](https://uk.mathworks.com/help/matlab/ref/struct2cell.html) to do
 - [`dk.struct.to_vars`](#to_vars) Turn the fields of a structure to variables in the calling scope
 - [`dk.struct.fields|values`](#fieldval) Get the fields/values of a structure
 - [`dk.struct.grid|array`](#grid) Create struct-arrays with specified fields
@@ -13,19 +13,21 @@ The methods of this submodule allow you to define, modify and transform these st
 
 ---
 
+
+
 ### <a name="repeat"/> `dk.struct.repeat`
 
 An adaptation of [`repmat`](https://uk.mathworks.com/help/matlab/ref/repmat.html) for structures. Convenient to allocate empty struct-arrays with predefined fields.
 
 Signature:
 ```
-    s = repeat( fields, varargin )
+    s = dk.struct.repeat( fields, varargin )
 ```
 
 Example:
 ```matlab
 dk.struct.repeat( {}, [2,3,4] ) % 2x3x4 struct-array with no field
-dk.struct.repeat( {'single'}, [1,2] ) % fields must be a cell, even for one field
+dk.struct.repeat( {'single'}, [1,2] ) % fields must be a cell, even for a single field
 dk.struct.repeat( {'field1','field2'}, [2,3] ) % multiple fields without repeat
 ```
 
@@ -70,9 +72,20 @@ u = dk.struct.rem( t, 'c', 'a' )
 
 ### <a name="to_cell"/> `dk.struct.to_cell`
 
-Text goes here
+Does what I would expect [`struct2cell`](https://uk.mathworks.com/help/matlab/ref/struct2cell.html) to do; it builds a cell `{ field1, value1, field2, ... }` from a scalar structure `struct( 'field1', value1, 'field2', ... )`.
+Note that this function only supports **scalar** structures (no struct-array).
 
+Signature:
+```
+    c = dk.struct.to_cell( s, recursive=false )
+```
 
+Example:
+```matlab
+s = struct( 'a', 1, 'b', struct('aa',[],'bb',0) )
+dk.struct.to_cell(s) % non-recursive by default
+dk.struct.to_cell(s,true)
+```
 
 ### <a name="to_vars"/> `dk.struct.to_vars`
 
