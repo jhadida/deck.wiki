@@ -11,7 +11,8 @@ The methods of this submodule allow you to define, modify and transform these st
 - [`dk.struct.grid|array`](#grid) Create struct-arrays with specified fields
 - [`dk.struct.merge`](#merge) Merge two structures (recursively or not)
 
----
+
+===
 
 ### <a name="repeat"/> `dk.struct.repeat`
 
@@ -28,7 +29,8 @@ dk.struct.repeat( {}, [2,3,4] ) % 2x3x4 struct-array with no field
 dk.struct.repeat( {'single'}, [1,2] ) % fields must be a cell, even for a single field
 dk.struct.repeat( {'field1','field2'}, [2,3] ) % multiple fields without repeat
 ```
----
+
+===
 
 ### <a name="manip"/> `dk.struct.set|get|rem`
 
@@ -65,7 +67,8 @@ v = dk.struct.get( t, 'b' ) % 2x3 cell with field values
 % remove field 'a', but don't throw an error about 'c' being undefined
 u = dk.struct.rem( t, 'c', 'a' )
 ```
----
+
+===
 
 ### <a name="to_cell"/> `dk.struct.to_cell`
 
@@ -83,25 +86,27 @@ s = struct( 'a', 1, 'b', struct('aa',[],'bb',0) )
 dk.struct.to_cell(s) % non-recursive by default
 dk.struct.to_cell(s,true)
 ```
----
+
+===
 
 ### <a name="to_vars"/> `dk.struct.to_vars`
 
 Text goes here
 
----
+
+===
 
 ### <a name="fieldval"/> `dk.struct.fields|values`
 
 Text goes here
 
----
+===
 
 ### <a name="grid"/> `dk.struct.grid|array`
 
 Text goes here
 
----
+===
 
 ### <a name="merge"/> `dk.struct.merge`
 
