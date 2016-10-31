@@ -3,15 +3,13 @@
 Matlab [structures](http://uk.mathworks.com/help/matlab/structures.html) are associative data containers mapping a field name (string) to a value (any).
 The methods of this submodule allow you to define, modify and transform these structures.
 
-| Function | Description |
-| :--- | :--- |
-| [`dk.struct.repeat`](#repeat) | An adaptation of [`repmat`](https://uk.mathworks.com/help/matlab/ref/repmat.html) for structures |
-| [`dk.struct.grid|array`](#grid) | Create struct-arrays with specified fields |
-| [`dk.struct.set|get|rem`](#manip) | Manipulate the fields of a structure |
-| [`dk.struct.fields|values`](#fieldval) | Get the fields/values of a structure |
-| [`dk.struct.merge`](#merge) | Merge two structures (recursively or not) |
-| [`dk.struct.to_cell`](#to_cell) | What I would expect [`struct2cell`](https://uk.mathworks.com/help/matlab/ref/struct2cell.html) to do |
-| [`dk.struct.to_vars`](#to_vars) | Turn the fields of a structure to variables in the calling scope |
+- [`dk.struct.repeat`](#repeat) An adaptation of [`repmat`](https://uk.mathworks.com/help/matlab/ref/repmat.html) for structures
+- [`dk.struct.grid|array`](#grid) Create struct-arrays with specified fields
+- [`dk.struct.set|get|rem`](#manip) Manipulate the fields of a structure
+- [`dk.struct.fields|values`](#fieldval) Get the fields/values of a structure
+- [`dk.struct.merge`](#merge) Merge two structures (recursively or not)
+- [`dk.struct.to_cell`](#to_cell) What I would expect [`struct2cell`](https://uk.mathworks.com/help/matlab/ref/struct2cell.html) to do
+- [`dk.struct.to_vars`](#to_vars) Turn the fields of a structure to variables in the calling scope
 
 ---
 
