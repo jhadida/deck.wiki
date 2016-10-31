@@ -3,17 +3,36 @@
 Matlab [structures](http://uk.mathworks.com/help/matlab/structures.html) are data containers with named fields.
 The methods of this submodule allow you to define, modify and transform these structures.
 
+- [`dk.struct.repeat`](#repeat) An equivalent of [`repmat`](https://uk.mathworks.com/help/matlab/ref/repmat.html) for structures
 - [`dk.struct.set|get|rem`](#manip) Manipulate the fields of a structure
 - [`dk.struct.to_cell`](#to_cell) What you would expect [`struct2cell`](https://uk.mathworks.com/help/matlab/ref/struct2cell.html) to do
 - [`dk.struct.to_vars`](#to_vars) Turn the fields of a structure to variables in the calling scope
 - [`dk.struct.fields|values`](#fieldval) Get the fields/values of a structure
 - [`dk.struct.grid|array`](#grid) Create struct-arrays with specified fields
-- [`dk.struct.repeat`](#repeat) An equivalent of [`repmat`](https://uk.mathworks.com/help/matlab/ref/repmat.html) for struct-arrays
 - [`dk.struct.merge`](#merge) Merge two structures (recursively or not)
 
 ---
 
+### <a name="repeat"/> `dk.struct.repeat`
+
+An adaptation of [`repmat`](https://uk.mathworks.com/help/matlab/ref/repmat.html) for structures. Convenient to allocate empty struct-arrays with predefined fields.
+
+Signature:
+```
+    s = repeat( fields, varargin )
+```
+
+Example:
+```matlab
+dk.struct.repeat( {}, [2,3,4] ) % 2x3x4 struct-array with no field
+dk.struct.repeat( {'single'}, [1,2] ) % fields must be a cell, even for one field
+dk.struct.repeat( {'field1','field2'}, [2,3] ) % multiple fields without repeat
+```
+
+
 ### <a name="manip"/> `dk.struct.set|get|rem`
+
+These methods apply to both scalar strutures and struct-arrays.
 
 Signatures:
 ```
@@ -22,12 +41,13 @@ Signatures:
     s = dk.struct.rem( s, varargin )
 ```
 
-These methods apply to both scalar strutures and struct-arrays.
-
 Example:
 ```matlab
-% 2x3 struct-array with fields 'a', 'b' and 'c'
-s = dk.struct.repeat( {'a','b'}, [2 3] )
+% 2x3 struct-array with single field 'a'
+s = dk.struct.repeat( {'a'}, [2 3] )
+
+% field 'b' is added with values 0
+s = dk.struct.set( s, 'b', 0 ); {s.b}
 
 % field 'b' already exists, so this won't do anything
 t = dk.struct.set( s, 'b', 10:10:60 ); {t.b}
@@ -42,7 +62,7 @@ v = dk.struct.get( t, 'c' ) % throws an error
 % field 'b' exists
 v = dk.struct.get( t, 'b' ) % 2x3 cell with field values
 
-% remove field 'a', but don't throw an error because 'c' is undefined
+% remove field 'a', but don't throw an error about 'c' being undefined
 u = dk.struct.rem( t, 'c', 'a' )
 ```
 
@@ -67,12 +87,6 @@ Text goes here
 
 
 ### <a name="grid"/> `dk.struct.grid|array`
-
-Text goes here
-
-
-
-### <a name="repeat"/> `dk.struct.repeat`
 
 Text goes here
 
