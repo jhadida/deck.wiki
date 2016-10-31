@@ -90,8 +90,23 @@ dk.struct.to_cell(s,true)
 
 ### <a name="to_vars"/> `dk.struct.to_vars`
 
-Text goes here
+Define the fields of a named structure as variables in the calling function (or console).
 
+Signature:
+```
+    varargout = dk.struct.to_vars( s, varname_handle )
+```
+
+Example:
+```
+clear foo bar
+s = struct('foo',1,'bar','baz');
+dk.struct.to_vars(s); {foo,bar}
+
+% If an output is required, a string is returned with the definition of each variable, but the variables are not defined.
+% The additional function handle allows to edit variable names.
+cmd = dk.struct.to_vars( s, @(x) ['tmp_' x] )
+```
 
 ---
 
