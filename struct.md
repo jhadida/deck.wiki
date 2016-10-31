@@ -4,7 +4,7 @@ Matlab [structures](http://uk.mathworks.com/help/matlab/structures.html) are ass
 The methods of this submodule allow you to define, modify and transform these structures.
 
 | Function | Description |
-| --- | --- |
+| :--- | :--- |
 | [`dk.struct.repeat`](#repeat) | An adaptation of [`repmat`](https://uk.mathworks.com/help/matlab/ref/repmat.html) for structures |
 | [`dk.struct.grid|array`](#grid) | Create struct-arrays with specified fields |
 | [`dk.struct.set|get|rem`](#manip) | Manipulate the fields of a structure |
