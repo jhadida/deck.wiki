@@ -20,9 +20,9 @@ The list below enumerates all of the submodules available along with a short des
 
 In addition, there are also a few themes that deserved to be listed independently:
 
-- [Json Parsing](json): an almost standalone submodule to read/write [JSON](https://en.wikipedia.org/wiki/JSON)-formatted files.
-- [Submitting Parallel Jobs](mapred): work with Python to easily define, submit and monitor parallel jobs to the Jalapeno cluster.
 - [Functions with Named Arguments](kwargs): easily write functions with named arguments for clarity and to avoid positional mistakes.
+- [Submitting Parallel Jobs](mapred): work with Python to easily define, submit and monitor parallel jobs to the Jalapeno cluster.
+- [Json Parsing](json): an almost standalone submodule to read/write [JSON](https://en.wikipedia.org/wiki/JSON)-formatted files.
 
 # Bugs & Contributions
 
