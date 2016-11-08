@@ -23,6 +23,8 @@ The downside is that you won't be able to easily update to the latest versions, 
 
 Deck is a Matlab [package](https://uk.mathworks.com/help/matlab/matlab_oop/scoping-classes-with-packages.html), which is the equivalent of a namespace or module in other languages. Packages are great to "hide" the functions behind a common prefix, and to organise them into submodules when there are a lot of them. This is useful mainly to avoid [name collisions](https://en.wikipedia.org/wiki/Name_collision) with Matlab's toolboxes or built-ins, and with other packages.
 
+> Tip: if you will be using Deck on a regular basis, you might want to include the following commands in your [`startup.m`](https://uk.mathworks.com/help/matlab/ref/startup.html) file.
+
 In order to use Deck in Matlab:
 
 1. Add the folder which _contains_ the directory `+dk` to the Matlab path. If you downloaded the sources to folder `/path/to/deck` this can be done by typing `addpath('/path/to/deck');` from the Matlab console. Note that you **should not** use `genpath` in this command.
@@ -30,8 +32,6 @@ In order to use Deck in Matlab:
 ```
 [Deck] Starting up from folder "/path/to/deck".
 ```
-
-> Tip: If you will be using Deck on a regular basis, you might want to include these two commands in your [`startup.m`](https://uk.mathworks.com/help/matlab/ref/startup.html) file.
 
 You should now be able to call all of Deck's functions with a _dot-syntax_. As a simple test, try:
 ```

@@ -8,7 +8,7 @@ This module implements methods working with arrays of characters.
 - [`dk.str.strip|lstrip|rstrip`](#strip) Remove leading and/or trailing characters
 - [`dk.str.set_ext|rem_ext|rep_ext`](#ext) Set, remove of replace file extensions
 - [`dk.str.numbers`](#numbers) Extract numbers from string
-- [`dk.str.to_substruct`](#to_substruct) Convert string to [substruct](https://uk.mathworks.com/help/matlab/ref/substruct.html)
+- [`dk.str.to_substruct`](#to_substruct) Convert string to [`substruct`](https://uk.mathworks.com/help/matlab/ref/substruct.html)
 
 ---
 
@@ -177,7 +177,7 @@ Signature:
     sub = dk.str.to_substruct( str, ignorefirst )
 ```
 
-Build a `substruct` object from the input string, which can then be used with `subsref` or `subsasgn`.
+Build a [`substruct`](https://uk.mathworks.com/help/matlab/ref/substruct.html) object from the input string, which can then be used with [`subsref`](https://uk.mathworks.com/help/finance/subsref.html) or [`subsasgn`](https://uk.mathworks.com/help/finance/subsasgn.html).
 Optionally, the first part of the substruct can be ignored; this is useful for instance if it corresponds to the name of the variable being accessed/assigned.
 
 Note that this implementation supports cell and/or multi-dimensional accesses, as well as range indices, including the indefinite range `:`.
