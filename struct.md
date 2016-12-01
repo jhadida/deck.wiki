@@ -8,6 +8,7 @@ The methods of this submodule allow you to define, modify and transform these st
 - [`dk.struct.set|get|rem`](#manip) Manipulate the fields of a structure
 - [`dk.struct.fields|values`](#fieldval) Get the fields/values of a structure
 - [`dk.struct.merge`](#merge) Merge two structures (recursively or not)
+- [`dk.struct.to_table`](#to_table) Convert struct-array to [table object](https://uk.mathworks.com/help/matlab/ref/table.html)
 - [`dk.struct.to_cell`](#to_cell) What I would expect [`struct2cell`](https://uk.mathworks.com/help/matlab/ref/struct2cell.html) to do
 - [`dk.struct.to_vars`](#to_vars) Turn the fields of a structure to variables in the calling scope
 
@@ -109,7 +110,7 @@ Extract the fields and values from a scalar structure or struct-array.
 Signatures:
 ```
     f = dk.struct.fields( s )
-    v = dk.struct.values( s )
+    v = dk.struct.values( s, order={} )
 ```
 
 Example:
@@ -125,6 +126,10 @@ f = dk.struct.fields(s)
 %   N is the number of structures
 %   F is the number of fields
 v = dk.struct.values(s)
+
+% you can modify the column order
+% or even filter desired fields only with the second input
+v = dk.struct.values(s,{'b','a'})
 ```
 
 ---
@@ -143,6 +148,26 @@ Example:
 a.foo = struct('a',42); b.bar = 'hello'; c.foo = struct('c',5);
 nonrecursive = dk.struct.merge( a, b, c ); nonrecursive.foo % struct('c',5)
 recursive = dk.struct.merge( a, b, c, true ); recursive.foo % struct('a',42,'c',5)
+```
+
+---
+
+### <a name="to_table"/> `dk.struct.to_table`
+
+Convert struct-array to table, with variable names corresponding to fieldnames.
+
+Signature:
+```
+    T = dk.struct.to_table( s )
+```
+
+Example:
+```matlab
+s = dk.struct.array( ...
+    'FirstName', {'Frank','Douglas','Edward','Zoey'}, ...
+    'LastName', {'Underwood','Stamper','Meechum','Barnes'} ...
+);
+dk.struct.to_table(s)
 ```
 
 ---
